@@ -1,0 +1,222 @@
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  --bg:             #f9f9f9;
+  --surface:        #ffffff;
+  --primary:        #630ed4;
+  --primary-dim:    #d2bbff;
+  --border:         rgba(255, 255, 255, 0.5);
+  --border-mid:     rgba(255, 255, 255, 0.75);
+  --border-strong:  rgba(255, 255, 255, 0.9);
+  --shadow-sm:      0 2px 8px rgba(99, 14, 212, 0.04);
+  --shadow:         0 4px 20px rgba(99, 14, 212, 0.06);
+  --shadow-lg:      0 20px 50px rgba(99, 14, 212, 0.08);
+  --text-primary:   #1a1c1c;
+  --text-secondary: #5a5e69;
+  --text-tertiary:  #7b7487;
+  --accent:         #630ed4;
+  --accent-hover:   #7c3aed;
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Component Utilities ─── */
+@layer components {
+
+  /* Light liquid glass */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 20px 40px rgba(99, 14, 212, 0.05);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    box-shadow: 0 40px 80px rgba(99, 14, 212, 0.08);
+  }
+
+  .glass-subtle {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-input:focus-within {
+    border-color: rgba(99, 14, 212, 0.3);
+    box-shadow: 0 0 0 4px rgba(99, 14, 212, 0.08), 0 20px 50px rgba(99, 14, 212, 0.08);
+  }
+
+  /* Outlined secondary button */
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: var(--text-secondary);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
+    transform: translateY(-0.5px);
+  }
+
+  .btn-glass:active {
+    transform: scale(0.97);
+  }
+
+  /* Primary purple button */
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(99, 14, 212, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-0.5px);
+    box-shadow: 0 8px 28px rgba(99, 14, 212, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(99, 14, 212, 0.2);
+  }
+
+  /* Gradient headline */
+  .text-gradient {
+    background: linear-gradient(135deg, #1a1c1c 0%, #630ed4 60%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-soft {
+    background: linear-gradient(135deg, #1a1c1c 0%, #4a4455 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Suggestion chip */
+  .suggestion-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 12px;
+    color: #5a5e69;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(99, 14, 212, 0.04);
+  }
+
+  .suggestion-chip:hover {
+    background: rgba(99, 14, 212, 0.06);
+    border-color: rgba(99, 14, 212, 0.25);
+    color: #630ed4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 14, 212, 0.08);
+  }
+}
+
+/* ─── Keyframes (used via inline style animation) ─── */
+@keyframes eyeShimmer {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.85; }
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  30%       { transform: translateY(-12px) rotate(0.8deg); }
+  60%       { transform: translateY(-6px) rotate(-0.6deg); }
+}
+
+@keyframes auraGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.12); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 0; }
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(99, 14, 212, 0.15);
+  color: #1a1c1c;
+}
+
+/* ─── Placeholder ─── */
+input::placeholder, textarea::placeholder {
+  color: #7b7487;
+  font-style: italic;
+  font-weight: 300;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+}
